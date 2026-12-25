@@ -6,7 +6,7 @@
     <title>love uu <3</title>
     <meta
       name="claude:search"
-      content="A two-step gift page on an off-white background with white and blue Christmas lights strung across the top and snowflakes drifting down. The first screen shows a short greeting, a picture, a question and Yes and No buttons; the No button jumps to a random empty spot each time it is pressed. Yes leads to a large red gift box with an offset ribbon and bow that the visitor tears open with the cursor or a finger to reveal a hidden message and two photos, like a scratch card."
+      content="A two-step gift page on an off-white background with white and blue Christmas lights strung across the top and snowflakes drifting down. The first screen shows a short greeting, a picture, a question and Yes and No buttons; the No button jumps to a random empty spot each time it is pressed. Yes leads to a large red gift box with an offset ribbon and bow that the visitor tears open with the cursor or a finger to reveal a hidden message and two pictures, like a scratch card."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -99,7 +99,7 @@
         overflow: hidden;
         box-shadow: 0 18px 40px rgb(0 0 0/0.35);
       }
-      /* column: text top-left, photos fill the space between, text bottom-right */
+      /* column: text top-left, photos centred in the space between, text bottom-right */
       .msg {
         position: absolute;
         inset: 0;
@@ -119,18 +119,28 @@
         text-align: right;
         margin: 0;
       }
+      /* portrait and landscape side by side at the same height h:
+         85% of the largest h that fits the space's height and width (2.53h + 16px) */
       .photos {
         flex: 1;
         min-height: 0;
         display: flex;
-        gap: 4%;
-        justify-content: center;
         align-items: center;
+        justify-content: center;
+        gap: 16px;
         padding-block: 16px;
+        container-type: size;
+        --h: calc(0.85 * min(100cqh, (100cqw - 16px) / 2.528));
+      }
+      .photos .tall {
+        height: var(--h);
+        aspect-ratio: 3 / 4;
+      }
+      .photos .wide {
+        height: var(--h);
+        aspect-ratio: 16 / 9;
       }
       .photos img {
-        height: 100%;
-        aspect-ratio: 3 / 4;
         object-fit: cover;
         border-radius: 8px;
         box-shadow: 0 6px 16px rgb(0 0 0/0.18);
@@ -270,8 +280,8 @@
           <p class="sign">mwah love uu very much ❤️🍓</p>
           <!-- temp photos: swap src for your own files, e.g. src="photo1.jpg" -->
           <div class="photos">
-            <img alt="Photo 1" src="silksong.jpg" />
-            <img alt="Photo 2" src="littlenightmares.jpeg" />
+            <img class="tall" alt="Hollow Knight: Silksong" src="silksong.jpg" />
+            <img class="wide" alt="Potato Please" src="potato.jpg" />
           </div>
         </div>
         <canvas
