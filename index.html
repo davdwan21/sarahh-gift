@@ -1,97 +1,338 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hidden message</title>
-<meta name="claude:search" content="A single page with a red gift-wrapped square in the center of a deep green background. Moving the cursor or a finger over the square tears through the wrapping paper, leaving ragged holes with white torn edges, to reveal a hidden message underneath. Works like a scratch-off lottery ticket or scratch card.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@500&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#14472f,#0b2419);--ribbon:#f3c64b;--card:light-dark(#fffaf0,#1c1a17);--ink:light-dark(#1d1a16,#f6efe2)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
-.wrap{position:relative;width:min(70vmin,420px);aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgb(0 0 0/.35)}
-.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--card)}
-.msg h1{font:700 clamp(28px,7vmin,48px)/1.05 Fraunces,Georgia,serif;margin:0 0 10px}
-.msg p{margin:0}
-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.45))}
-canvas:focus-visible{outline:3px solid var(--ribbon);outline-offset:-3px}
-.hint{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#f6efe2;opacity:.8;font-size:14px;margin:0}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <div class="msg">
-    <div>
-      <h1>Merry Christmas!</h1>
-      <p>Edit this text to say whatever you like.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>love uu <3</title>
+    <meta
+      name="claude:search"
+      content="A two-step gift page on a deep green background. The first screen shows a picture, a question and Yes and No buttons; the No button jumps to a random empty spot each time it is pressed. Yes leads to a red gift-wrapped square that the visitor tears open with the cursor or a finger to reveal a hidden message, like a scratch card."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#14472f, #0b2419);
+        --ribbon: #f3c64b;
+        --card: light-dark(#fffaf0, #1c1a17);
+        --ink: light-dark(#1d1a16, #f6efe2);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.5 Nunito,
+          system-ui,
+          sans-serif;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .wrap {
+        position: relative;
+        width: min(70vmin, 420px);
+        aspect-ratio: 1;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgb(0 0 0/0.35);
+      }
+      .msg {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 24px;
+        background: var(--card);
+      }
+      .msg h1 {
+        font:
+          700 clamp(28px, 7vmin, 48px)/1.05 Fraunces,
+          Georgia,
+          serif;
+        margin: 0 0 10px;
+      }
+      .msg p {
+        margin: 0;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        cursor: crosshair;
+        touch-action: none;
+        filter: drop-shadow(0 2px 2px rgb(0 0 0/0.45));
+      }
+      canvas:focus-visible {
+        outline: 3px solid var(--ribbon);
+        outline-offset: -3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .ask {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 24px;
+        text-align: center;
+        color: #f6efe2;
+      }
+      .ask img {
+        width: min(60vmin, 320px);
+        aspect-ratio: 1;
+        object-fit: contain;
+      }
+      .ask h1 {
+        font:
+          700 clamp(28px, 6vmin, 44px)/1.1 Fraunces,
+          Georgia,
+          serif;
+        margin: 0;
+        max-width: 20ch;
+      }
+      .btns {
+        display: flex;
+        gap: 16px;
+      }
+      .btns button {
+        font: inherit;
+        font-weight: 700;
+        min-width: 110px;
+        min-height: 48px;
+        padding: 0 24px;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .btns button:focus-visible {
+        outline: 3px solid var(--ribbon);
+        outline-offset: 3px;
+      }
+      #yes {
+        background: var(--ribbon);
+        color: #1d1a16;
+      }
+      #no {
+        background: #fffaf0;
+        color: #c8202f;
+        transition:
+          left 0.25s,
+          top 0.25s;
+      }
+      #no.loose {
+        position: fixed;
+        z-index: 5;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #no {
+          transition: none;
+        }
+      }
+      .hint {
+        position: fixed;
+        bottom: 16px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #f6efe2;
+        opacity: 0.8;
+        font-size: 14px;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="ask" id="ask">
+      <img id="pic" alt="A happy cat dancing" src="happy-cat.gif" />
+      <h1 id="question">Do you want to open your present?</h1>
+      <div class="btns">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+      </div>
+    </section>
+
+    <div id="present" hidden>
+    <main class="wrap">
+      <div class="msg">
+        <div>
+          <h1>Merry Christmas!</h1>
+          <p>Edit this text to say whatever you like.</p>
+        </div>
+      </div>
+      <canvas
+        id="paper"
+        tabindex="0"
+        role="img"
+        aria-label="Wrapping paper. Press Enter to unwrap the message."
+      ></canvas>
+    </main>
+    <p class="hint">Tear the wrapping paper to see the message</p>
     </div>
-  </div>
-  <canvas id="paper" tabindex="0" role="img" aria-label="Wrapping paper. Press Enter to unwrap the message."></canvas>
-</main>
-<p class="hint">Tear the wrapping paper to see the message</p>
-<script>
-{
-  const cv=document.getElementById('paper'),cx=cv.getContext('2d');
-  const R=22; // scratch radius in CSS px
-  let last=null;
+    <script>
+      {
+        const ask = document.getElementById("ask"),
+          present = document.getElementById("present"),
+          yes = document.getElementById("yes"),
+          no = document.getElementById("no");
 
-  function paint(){
-    const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;
-    cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
-    cx.globalCompositeOperation='source-over';
-    cx.fillStyle='#c8202f';cx.fillRect(0,0,w,h);
-    // paper pattern: small dots
-    cx.fillStyle='rgb(255 255 255/.18)';
-    for(let y=10;y<h;y+=22)for(let x=(y/22%2)*11+10;x<w;x+=22){cx.beginPath();cx.arc(x,y,2.5,0,7);cx.fill()}
-    // ribbon
-    const b=w*.14;cx.fillStyle='#f3c64b';
-    cx.fillRect((w-b)/2,0,b,h);cx.fillRect(0,(h-b)/2,w,b);
-    cx.fillStyle='rgb(0 0 0/.12)';
-    cx.fillRect((w-b)/2+b*.8,0,b*.2,h);cx.fillRect(0,(h-b)/2+b*.8,w,b*.2);
-  }
+        yes.addEventListener("click", () => {
+          ask.hidden = true;
+          present.hidden = false;
+          document.getElementById("paper").focus({ preventScroll: true });
+        });
 
-  // jagged blob: n points, radius between r*lo and r*hi
-  function blob(x,y,r,n,lo,hi){
-    const a0=Math.random()*6.28;
-    cx.beginPath();
-    for(let i=0;i<n;i++){
-      const a=a0+i/n*6.283+(Math.random()-.5)*.25,k=r*(lo+Math.random()*(hi-lo));
-      i?cx.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k):cx.moveTo(x+Math.cos(a)*k,y+Math.sin(a)*k);
-    }
-    cx.closePath();cx.fill();
-  }
+        // overlap test with a gap so the button never touches other things
+        const hits = (a, b, gap) =>
+          a.left < b.right + gap &&
+          a.right > b.left - gap &&
+          a.top < b.bottom + gap &&
+          a.bottom > b.top - gap;
 
-  // torn hole: white paper fibres show at the edge, then the hole itself
-  function hole(x,y){
-    cx.globalCompositeOperation='source-atop'; // only paints on paper still left
-    cx.fillStyle='#f2ece1';blob(x,y,R*1.25,28,.8,1.2);
-    cx.fillStyle='#fffdf8';blob(x,y,R*1.08,22,.8,1.1);
-    cx.globalCompositeOperation='destination-out';
-    blob(x,y,R,18,.7,1.05);
-  }
+        no.addEventListener("click", () => {
+          const r = no.getBoundingClientRect();
+          if (!no.classList.contains("loose")) {
+            // pin it where it is, then let it run
+            no.style.left = r.left + "px";
+            no.style.top = r.top + "px";
+            no.classList.add("loose");
+            no.offsetWidth; // flush layout so the first jump animates
+          }
+          const obstacles = ["pic", "question", "yes"].map((id) =>
+            document.getElementById(id).getBoundingClientRect(),
+          );
+          const w = r.width,
+            h = r.height,
+            pad = 12,
+            maxX = innerWidth - w - pad,
+            maxY = innerHeight - h - pad;
+          for (let i = 0; i < 200; i++) {
+            const x = pad + Math.random() * Math.max(0, maxX - pad),
+              y = pad + Math.random() * Math.max(0, maxY - pad),
+              box = { left: x, top: y, right: x + w, bottom: y + h };
+            // must miss everything and actually move somewhere new
+            if (obstacles.some((o) => hits(box, o, 16))) continue;
+            if (Math.hypot(x - r.left, y - r.top) < 80) continue;
+            no.style.left = x + "px";
+            no.style.top = y + "px";
+            return;
+          }
+        });
+      }
+    </script>
+    <script>
+      {
+        const cv = document.getElementById("paper"),
+          cx = cv.getContext("2d");
+        const R = 22; // scratch radius in CSS px
+        let last = null;
 
-  function scratch(e){
-    const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
-    if(last){ // fill gaps between fast moves
-      const dx=x-last.x,dy=y-last.y,steps=Math.ceil(Math.hypot(dx,dy)/(R*.5));
-      for(let i=1;i<=steps;i++)hole(last.x+dx*i/steps,last.y+dy*i/steps);
-    }else hole(x,y);
-    last={x,y};
-  }
+        function paint() {
+          const w = cv.clientWidth,
+            h = cv.clientHeight,
+            d = devicePixelRatio || 1;
+          cv.width = w * d;
+          cv.height = h * d;
+          cx.setTransform(d, 0, 0, d, 0, 0);
+          cx.globalCompositeOperation = "source-over";
+          cx.fillStyle = "#c8202f";
+          cx.fillRect(0, 0, w, h);
+          // paper pattern: small dots
+          cx.fillStyle = "rgb(255 255 255/.18)";
+          for (let y = 10; y < h; y += 22)
+            for (let x = ((y / 22) % 2) * 11 + 10; x < w; x += 22) {
+              cx.beginPath();
+              cx.arc(x, y, 2.5, 0, 7);
+              cx.fill();
+            }
+          // ribbon
+          const b = w * 0.14;
+          cx.fillStyle = "#f3c64b";
+          cx.fillRect((w - b) / 2, 0, b, h);
+          cx.fillRect(0, (h - b) / 2, w, b);
+          cx.fillStyle = "rgb(0 0 0/.12)";
+          cx.fillRect((w - b) / 2 + b * 0.8, 0, b * 0.2, h);
+          cx.fillRect(0, (h - b) / 2 + b * 0.8, w, b * 0.2);
+        }
 
-  cv.addEventListener('pointermove',scratch);
-  cv.addEventListener('pointerdown',scratch);
-  cv.addEventListener('pointerleave',()=>last=null);
-  cv.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')last=null});
-  cv.addEventListener('keydown',e=>{
-    if(e.key==='Enter'||e.key===' '){e.preventDefault();cx.globalCompositeOperation='destination-out';cx.fillRect(0,0,cv.width,cv.height)}
-  });
-  const ro=new ResizeObserver(paint);ro.observe(cv);
-}
-</script>
-</body>
+        // jagged blob: n points, radius between r*lo and r*hi
+        function blob(x, y, r, n, lo, hi) {
+          const a0 = Math.random() * 6.28;
+          cx.beginPath();
+          for (let i = 0; i < n; i++) {
+            const a = a0 + (i / n) * 6.283 + (Math.random() - 0.5) * 0.25,
+              k = r * (lo + Math.random() * (hi - lo));
+            i
+              ? cx.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k)
+              : cx.moveTo(x + Math.cos(a) * k, y + Math.sin(a) * k);
+          }
+          cx.closePath();
+          cx.fill();
+        }
+
+        // torn hole: white paper fibres show at the edge, then the hole itself
+        function hole(x, y) {
+          cx.globalCompositeOperation = "source-atop"; // only paints on paper still left
+          cx.fillStyle = "#f2ece1";
+          blob(x, y, R * 1.25, 28, 0.8, 1.2);
+          cx.fillStyle = "#fffdf8";
+          blob(x, y, R * 1.08, 22, 0.8, 1.1);
+          cx.globalCompositeOperation = "destination-out";
+          blob(x, y, R, 18, 0.7, 1.05);
+        }
+
+        function scratch(e) {
+          const b = cv.getBoundingClientRect(),
+            x = e.clientX - b.left,
+            y = e.clientY - b.top;
+          if (last) {
+            // fill gaps between fast moves
+            const dx = x - last.x,
+              dy = y - last.y,
+              steps = Math.ceil(Math.hypot(dx, dy) / (R * 0.5));
+            for (let i = 1; i <= steps; i++)
+              hole(last.x + (dx * i) / steps, last.y + (dy * i) / steps);
+          } else hole(x, y);
+          last = { x, y };
+        }
+
+        cv.addEventListener("pointermove", scratch);
+        cv.addEventListener("pointerdown", scratch);
+        cv.addEventListener("pointerleave", () => (last = null));
+        cv.addEventListener("pointerup", (e) => {
+          if (e.pointerType !== "mouse") last = null;
+        });
+        cv.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            cx.globalCompositeOperation = "destination-out";
+            cx.fillRect(0, 0, cv.width, cv.height);
+          }
+        });
+        const ro = new ResizeObserver(paint);
+        ro.observe(cv);
+      }
+    </script>
+  </body>
 </html>
