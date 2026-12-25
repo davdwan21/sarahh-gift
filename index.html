@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden message</title>
+<meta name="claude:search" content="A single page with a red gift-wrapped square in the center of a deep green background. Moving the cursor or a finger over the square tears through the wrapping paper, leaving ragged holes with white torn edges, to reveal a hidden message underneath. Works like a scratch-off lottery ticket or scratch card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#14472f,#0b2419);--ribbon:#f3c64b;--card:light-dark(#fffaf0,#1c1a17);--ink:light-dark(#1d1a16,#f6efe2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+.wrap{position:relative;width:min(70vmin,420px);aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgb(0 0 0/.35)}
+.msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:var(--card)}
+.msg h1{font:700 clamp(28px,7vmin,48px)/1.05 Fraunces,Georgia,serif;margin:0 0 10px}
+.msg p{margin:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;filter:drop-shadow(0 2px 2px rgb(0 0 0/.45))}
+canvas:focus-visible{outline:3px solid var(--ribbon);outline-offset:-3px}
+.hint{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#f6efe2;opacity:.8;font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="msg">
+    <div>
+      <h1>Merry Christmas!</h1>
+      <p>Edit this text to say whatever you like.</p>
+    </div>
+  </div>
+  <canvas id="paper" tabindex="0" role="img" aria-label="Wrapping paper. Press Enter to unwrap the message."></canvas>
+</main>
+<p class="hint">Tear the wrapping paper to see the message</p>
+<script>
+{
+  const cv=document.getElementById('paper'),cx=cv.getContext('2d');
+  const R=22; // scratch radius in CSS px
+  let last=null;
+
+  function paint(){
+    const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;
+    cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
+    cx.globalCompositeOperation='source-over';
+    cx.fillStyle='#c8202f';cx.fillRect(0,0,w,h);
+    // paper pattern: small dots
+    cx.fillStyle='rgb(255 255 255/.18)';
+    for(let y=10;y<h;y+=22)for(let x=(y/22%2)*11+10;x<w;x+=22){cx.beginPath();cx.arc(x,y,2.5,0,7);cx.fill()}
+    // ribbon
+    const b=w*.14;cx.fillStyle='#f3c64b';
+    cx.fillRect((w-b)/2,0,b,h);cx.fillRect(0,(h-b)/2,w,b);
+    cx.fillStyle='rgb(0 0 0/.12)';
+    cx.fillRect((w-b)/2+b*.8,0,b*.2,h);cx.fillRect(0,(h-b)/2+b*.8,w,b*.2);
+  }
+
+  // jagged blob: n points, radius between r*lo and r*hi
+  function blob(x,y,r,n,lo,hi){
+    const a0=Math.random()*6.28;
+    cx.beginPath();
+    for(let i=0;i<n;i++){
+      const a=a0+i/n*6.283+(Math.random()-.5)*.25,k=r*(lo+Math.random()*(hi-lo));
+      i?cx.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k):cx.moveTo(x+Math.cos(a)*k,y+Math.sin(a)*k);
+    }
+    cx.closePath();cx.fill();
+  }
+
+  // torn hole: white paper fibres show at the edge, then the hole itself
+  function hole(x,y){
+    cx.globalCompositeOperation='source-atop'; // only paints on paper still left
+    cx.fillStyle='#f2ece1';blob(x,y,R*1.25,28,.8,1.2);
+    cx.fillStyle='#fffdf8';blob(x,y,R*1.08,22,.8,1.1);
+    cx.globalCompositeOperation='destination-out';
+    blob(x,y,R,18,.7,1.05);
+  }
+
+  function scratch(e){
+    const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+    if(last){ // fill gaps between fast moves
+      const dx=x-last.x,dy=y-last.y,steps=Math.ceil(Math.hypot(dx,dy)/(R*.5));
+      for(let i=1;i<=steps;i++)hole(last.x+dx*i/steps,last.y+dy*i/steps);
+    }else hole(x,y);
+    last={x,y};
+  }
+
+  cv.addEventListener('pointermove',scratch);
+  cv.addEventListener('pointerdown',scratch);
+  cv.addEventListener('pointerleave',()=>last=null);
+  cv.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')last=null});
+  cv.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();cx.globalCompositeOperation='destination-out';cx.fillRect(0,0,cv.width,cv.height)}
+  });
+  const ro=new ResizeObserver(paint);ro.observe(cv);
+}
+</script>
+</body>
+</html>
