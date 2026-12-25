@@ -6,7 +6,7 @@
     <title>love uu <3</title>
     <meta
       name="claude:search"
-      content="A two-step gift page on a deep green background. The first screen shows a picture, a question and Yes and No buttons; the No button jumps to a random empty spot each time it is pressed. Yes leads to a red gift-wrapped square that the visitor tears open with the cursor or a finger to reveal a hidden message, like a scratch card."
+      content="A two-step gift page on an off-white background with white and blue Christmas lights strung across the top and snowflakes drifting down. The first screen shows a short greeting, a picture, a question and Yes and No buttons; the No button jumps to a random empty spot each time it is pressed. Yes leads to a large red gift box with an offset ribbon and bow that the visitor tears open with the cursor or a finger to reveal a hidden message and two photos, like a scratch card."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -15,17 +15,12 @@
     />
     <style>
       :root {
-        color-scheme: light dark;
-        --bg: light-dark(#14472f, #0b2419);
-        --ribbon: #f3c64b;
-        --card: light-dark(#fffaf0, #1c1a17);
-        --ink: light-dark(#1d1a16, #f6efe2);
-      }
-      :root[data-theme="light"] {
         color-scheme: light;
-      }
-      :root[data-theme="dark"] {
-        color-scheme: dark;
+        --bg: #f7f4ee;
+        --ribbon: #f3c64b;
+        --card: #ffffff;
+        --ink: #1d1a16;
+        --blue: #2f6fd6;
       }
       * {
         box-sizing: border-box;
@@ -47,24 +42,101 @@
         place-items: center;
         overflow: hidden;
       }
+      .ask,
+      #present {
+        position: relative;
+        z-index: 1;
+      }
+      #snow {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        cursor: default;
+        filter: none;
+      }
+      #lights {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        pointer-events: none;
+        z-index: 2;
+        overflow: visible;
+      }
+      .bulb {
+        animation: twinkle 2.4s ease-in-out infinite alternate;
+      }
+      .bulb.b {
+        fill: var(--blue);
+        filter: drop-shadow(0 0 5px #5b9bff);
+      }
+      .bulb.w {
+        fill: #fffdf2;
+        stroke: #d9d3c2;
+        stroke-width: 0.8;
+        filter: drop-shadow(0 0 5px #ffe9a8);
+      }
+      @keyframes twinkle {
+        to {
+          opacity: 0.45;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bulb {
+          animation: none;
+        }
+      }
       .wrap {
         position: relative;
-        width: min(70vmin, 420px);
-        aspect-ratio: 1;
+        /* 2x as wide, 1.5x as tall as the old 420px square: 840 x 630 */
+        width: min(840px, 92vw, calc((100vh - 150px) * 4 / 3));
+        aspect-ratio: 4 / 3;
         border-radius: 12px;
         overflow: hidden;
         box-shadow: 0 18px 40px rgb(0 0 0/0.35);
       }
+      /* column: text top-left, photos fill the space between, text bottom-right */
       .msg {
         position: absolute;
         inset: 0;
-        display: grid;
-        place-items: center;
-        text-align: center;
-        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        padding: 24px 28px;
         background: var(--card);
       }
-      .msg h1 {
+      .note {
+        max-width: 45%;
+        text-align: left;
+      }
+      .msg .sign {
+        order: 3;
+        align-self: flex-end;
+        max-width: 45%;
+        text-align: right;
+        margin: 0;
+      }
+      .photos {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        gap: 4%;
+        justify-content: center;
+        align-items: center;
+        padding-block: 16px;
+      }
+      .photos img {
+        height: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 6px 16px rgb(0 0 0/0.18);
+      }
+      .msg h1,
+      .msg .sign {
         font:
           700 clamp(28px, 7vmin, 48px)/1.05 Fraunces,
           Georgia,
@@ -97,10 +169,13 @@
         gap: 20px;
         padding: 24px;
         text-align: center;
-        color: #f6efe2;
+      }
+      .intro {
+        margin: 0;
+        font-size: clamp(18px, 3vmin, 22px);
       }
       .ask img {
-        width: min(60vmin, 320px);
+        width: min(42vmin, 300px);
         aspect-ratio: 1;
         object-fit: contain;
       }
@@ -123,7 +198,7 @@
         min-height: 48px;
         padding: 0 24px;
         border: 0;
-        border-radius: 999px;
+        border-radius: 14px;
         cursor: pointer;
       }
       .btns button:focus-visible {
@@ -131,12 +206,13 @@
         outline-offset: 3px;
       }
       #yes {
-        background: var(--ribbon);
-        color: #1d1a16;
+        background: var(--blue);
+        color: #fff;
       }
       #no {
-        background: #fffaf0;
-        color: #c8202f;
+        background: #e9e8e4;
+        color: #4a4843;
+        box-shadow: inset 0 0 0 1px #d6d4ce;
         transition:
           left 0.25s,
           top 0.25s;
@@ -156,17 +232,22 @@
         left: 0;
         right: 0;
         text-align: center;
-        color: #f6efe2;
-        opacity: 0.8;
-        font-size: 14px;
+        color: var(--ink);
+        opacity: 0.7;
+        font-size: 18px;
         margin: 0;
       }
     </style>
   </head>
   <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <svg id="lights" aria-hidden="true"></svg>
     <section class="ask" id="ask">
+      <p class="intro" id="intro">
+        merry christmas girlfriend, i got you a gift !!
+      </p>
       <img id="pic" alt="A happy cat dancing" src="happy-cat.gif" />
-      <h1 id="question">Do you want to open your present?</h1>
+      <h1 id="question">open your christmas gift?</h1>
       <div class="btns">
         <button id="yes">Yes</button>
         <button id="no">No</button>
@@ -174,21 +255,33 @@
     </section>
 
     <div id="present" hidden>
-    <main class="wrap">
-      <div class="msg">
-        <div>
-          <h1>Merry Christmas!</h1>
-          <p>Edit this text to say whatever you like.</p>
+      <main class="wrap">
+        <div class="msg">
+          <div class="note">
+            <h1>merry christmas!</h1>
+            <p>
+              i bought uu two games that u wanted! for u to keep and play on
+              your own steam account :)
+            </p>
+            <p>
+              (sarah lock in and friend me on steam then i'll send them to u)
+            </p>
+          </div>
+          <p class="sign">mwah love uu very much ❤️🍓</p>
+          <!-- temp photos: swap src for your own files, e.g. src="photo1.jpg" -->
+          <div class="photos">
+            <img alt="Photo 1" src="silksong.jpg" />
+            <img alt="Photo 2" src="littlenightmares.jpeg" />
+          </div>
         </div>
-      </div>
-      <canvas
-        id="paper"
-        tabindex="0"
-        role="img"
-        aria-label="Wrapping paper. Press Enter to unwrap the message."
-      ></canvas>
-    </main>
-    <p class="hint">Tear the wrapping paper to see the message</p>
+        <canvas
+          id="paper"
+          tabindex="0"
+          role="img"
+          aria-label="Wrapping paper. Press Enter to unwrap the message."
+        ></canvas>
+      </main>
+      <p class="hint">tear the wrapping paper to open your gift :></p>
     </div>
     <script>
       {
@@ -219,8 +312,8 @@
             no.classList.add("loose");
             no.offsetWidth; // flush layout so the first jump animates
           }
-          const obstacles = ["pic", "question", "yes"].map((id) =>
-            document.getElementById(id).getBoundingClientRect(),
+          const obstacles = ["intro", "pic", "question", "yes", "lights"].map(
+            (id) => document.getElementById(id).getBoundingClientRect(),
           );
           const w = r.width,
             h = r.height,
@@ -267,13 +360,58 @@
               cx.fill();
             }
           // ribbon
-          const b = w * 0.14;
+          // ribbon, offset so the crossing sits in the top left
+          const b = Math.min(w, h) * 0.11,
+            rx = w * 0.3, // centre of the vertical band
+            ry = h * 0.36; // centre of the horizontal band
           cx.fillStyle = "#f3c64b";
-          cx.fillRect((w - b) / 2, 0, b, h);
-          cx.fillRect(0, (h - b) / 2, w, b);
+          cx.fillRect(rx - b / 2, 0, b, h);
+          cx.fillRect(0, ry - b / 2, w, b);
           cx.fillStyle = "rgb(0 0 0/.12)";
-          cx.fillRect((w - b) / 2 + b * 0.8, 0, b * 0.2, h);
-          cx.fillRect(0, (h - b) / 2 + b * 0.8, w, b * 0.2);
+          cx.fillRect(rx + b * 0.3, 0, b * 0.2, h);
+          cx.fillRect(0, ry + b * 0.3, w, b * 0.2);
+          bow(rx, ry, b);
+        }
+
+        // bow where the ribbons cross: two tails, two loops, a knot
+        function bow(x, y, b) {
+          const gold = "#f3c64b",
+            dark = "#c99a1e";
+          cx.lineJoin = "round";
+          // tails
+          for (const s of [-1, 1]) {
+            cx.fillStyle = dark;
+            cx.beginPath();
+            cx.moveTo(x, y);
+            cx.lineTo(x + s * b * 0.9, y + b * 2.1);
+            cx.lineTo(x + s * b * 0.45, y + b * 1.85);
+            cx.lineTo(x + s * b * 0.25, y + b * 2.25);
+            cx.closePath();
+            cx.fill();
+          }
+          // loops
+          for (const s of [-1, 1]) {
+            cx.save();
+            cx.translate(x + s * b * 0.95, y - b * 0.15);
+            cx.rotate(s * -0.35);
+            cx.fillStyle = gold;
+            cx.beginPath();
+            cx.ellipse(0, 0, b * 1.05, b * 0.62, 0, 0, 7);
+            cx.fill();
+            cx.fillStyle = dark;
+            cx.beginPath();
+            cx.ellipse(s * -b * 0.2, 0, b * 0.55, b * 0.26, 0, 0, 7);
+            cx.fill();
+            cx.restore();
+          }
+          // knot
+          cx.fillStyle = gold;
+          cx.beginPath();
+          cx.ellipse(x, y - b * 0.1, b * 0.42, b * 0.38, 0, 0, 7);
+          cx.fill();
+          cx.strokeStyle = dark;
+          cx.lineWidth = 2;
+          cx.stroke();
         }
 
         // jagged blob: n points, radius between r*lo and r*hi
@@ -332,6 +470,119 @@
         });
         const ro = new ResizeObserver(paint);
         ro.observe(cv);
+      }
+    </script>
+    <script>
+      {
+        // string of lights: sagging wire scallops with bulbs hanging off them
+        const svg = document.getElementById("lights");
+        function hang() {
+          const W = innerWidth,
+            n = Math.max(2, Math.round(W / 170)),
+            span = W / n,
+            top = 6,
+            sag = 34;
+          let wire = "",
+            bulbs = "",
+            k = 0;
+          for (let i = 0; i < n; i++) {
+            const x0 = i * span,
+              cx = x0 + span / 2,
+              x2 = x0 + span;
+            wire += `M${x0} ${top}Q${cx} ${top + sag * 2} ${x2} ${top}`;
+            for (const t of [0.14, 0.38, 0.62, 0.86]) {
+              const u = 1 - t,
+                x = u * u * x0 + 2 * u * t * cx + t * t * x2,
+                y = u * u * top + 2 * u * t * (top + sag * 2) + t * t * top,
+                tilt = (t - 0.5) * -50 + (Math.random() - 0.5) * 16,
+                cls = k++ % 2 ? "w" : "b",
+                delay = (Math.random() * 2.4).toFixed(2);
+              bulbs += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(1)})">
+                <rect x="-3" y="-1" width="6" height="7" rx="1" fill="#2d4a3a"/>
+                <ellipse class="bulb ${cls}" cx="0" cy="14" rx="5.5" ry="9" style="animation-delay:-${delay}s"/>
+              </g>`;
+            }
+          }
+          svg.setAttribute("viewBox", `0 0 ${W} 70`);
+          svg.innerHTML = `<path d="${wire}" fill="none" stroke="#2d4a3a" stroke-width="2"/>${bulbs}`;
+        }
+        hang();
+        addEventListener("resize", hang);
+      }
+    </script>
+    <script>
+      {
+        // snowflakes drifting down from the top
+        const cv = document.getElementById("snow"),
+          cx = cv.getContext("2d"),
+          flakes = [];
+        let W = 0,
+          H = 0,
+          prev = 0,
+          until = 0;
+        function size() {
+          const d = devicePixelRatio || 1;
+          W = innerWidth;
+          H = innerHeight;
+          cv.width = W * d;
+          cv.height = H * d;
+          cx.setTransform(d, 0, 0, d, 0, 0);
+        }
+        function add() {
+          flakes.push({
+            x: Math.random() * W,
+            y: -12,
+            r: 3 + Math.random() * 5,
+            vy: 25 + Math.random() * 35,
+            sway: 10 + Math.random() * 25,
+            ph: Math.random() * 6.28,
+            spin: (Math.random() - 0.5) * 1.5,
+            a: Math.random() * 6.28,
+          });
+        }
+        // six-armed flake
+        function draw(f) {
+          cx.save();
+          cx.translate(f.x + Math.sin(f.ph) * f.sway, f.y);
+          cx.rotate(f.a);
+          cx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            cx.moveTo(0, 0);
+            cx.lineTo(0, -f.r);
+            cx.moveTo(0, -f.r * 0.55);
+            cx.lineTo(f.r * 0.3, -f.r * 0.8);
+            cx.moveTo(0, -f.r * 0.55);
+            cx.lineTo(-f.r * 0.3, -f.r * 0.8);
+            cx.rotate(Math.PI / 3);
+          }
+          cx.stroke();
+          cx.restore();
+        }
+        function tick(t) {
+          const dt = Math.min(0.05, (t - prev) / 1000 || 0);
+          prev = t;
+          if (t > until) {
+            add();
+            until = t + 250 + Math.random() * 450;
+          }
+          cx.clearRect(0, 0, W, H);
+          cx.strokeStyle = "#9fbbd8";
+          cx.lineWidth = 1.2;
+          cx.lineCap = "round";
+          for (let i = flakes.length - 1; i >= 0; i--) {
+            const f = flakes[i];
+            f.y += f.vy * dt;
+            f.ph += dt;
+            f.a += f.spin * dt;
+            if (f.y > H + 12) flakes.splice(i, 1);
+            else draw(f);
+          }
+          requestAnimationFrame(tick);
+        }
+        size();
+        addEventListener("resize", size);
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+          requestAnimationFrame(tick);
       }
     </script>
   </body>
